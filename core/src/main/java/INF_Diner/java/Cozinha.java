@@ -23,6 +23,8 @@ public class Cozinha {
     private final Texture prato = new Texture("Prato.png");
     private final Texture lixeira = new Texture("Lixeira.png");
     private final Texture fogao = new Texture("Fogao.png");
+    private final Texture cinzas = new Texture("Cinzas.png"); //Carregada uma vez so e reutilizada
+    private final BitmapFont font = new BitmapFont(); //Criada uma vez so: criar uma fonte a cada quadro vazava memoria
     private final  ArrayList<Ingrediente> caixas = new ArrayList<>();
     private  ArrayList<Ingrediente> prato1 = new ArrayList<>();
     private  ArrayList<Ingrediente> prato2 = new ArrayList<>();
@@ -68,6 +70,8 @@ public class Cozinha {
         caixas.add(new Ingrediente("Peixe", true, 10, new Texture("Peixe.png")));
         this.mostrarCozinha = false;
         Cozinha.tempo = 0f;
+        this.font.getData().setScale(4);
+        this.batch.getProjectionMatrix().setToOrtho2D(0, 0, INF_Diner.TELA_X, INF_Diner.TELA_Y); //Escala para qualquer janela ou monitor
     }
 
     //Getters e Setters
@@ -292,8 +296,6 @@ public class Cozinha {
 
     //Desenha as informacoes do inventario na tela
     public void desenhaInventario(){
-        BitmapFont font = new BitmapFont();
-        font.getData().setScale(4);
         font.draw(this.batch, "Inventario:", TEXTO_X_PALAVRA1, TEXTO_Y);
         if(this.jogador.getCaregando() == Jogador.Carregado.INGREDIENTE){
             this.batch.draw(this.jogador.getIngredienteCarregado().getTextura(),  IMAGEM_X, 0, TAM_IMAGEM_INVENTARIO, TAM_IMAGEM_INVENTARIO);
@@ -304,7 +306,8 @@ public class Cozinha {
             font.draw(this.batch, this.jogador.getReceitaCarregada().getNome(), TEXTO_X_PALAVRA2, TEXTO_Y);
         }
         font.draw(this.batch, "Pontuacao:" + this.jogador.getDinheiro(), PONTUACAO_X, TEXTO_Y);
-        font.draw(this.batch, "" + Cozinha.tempo , CRONOMETRO_X, TEXTO_Y);
+        int restante = (int)Math.ceil(Math.max(0f, DURACAO_PARTIDA - Cozinha.tempo)); //Tempo restante da partida, em segundos
+        font.draw(this.batch, "Tempo: " + restante / 60 + ":" + String.format("%02d", restante % 60), CRONOMETRO_X, TEXTO_Y);
     }
 
     //Trata as entradas do jogador referentes aos utensilios da cozinha
@@ -420,7 +423,7 @@ public class Cozinha {
                 }
                 else{
                     this.jogador.descartaCarregado();
-                    this.jogador.setIngredienteCarregado(new Ingrediente("Cinzas", false, 0, new Texture("Cinzas.png")));
+                    this.jogador.setIngredienteCarregado(new Ingrediente("Cinzas", false, 0, this.cinzas));
 
                 }
             }
@@ -431,6 +434,7 @@ public class Cozinha {
                     Receita cozinhado = TodasReceitas.cozinhar(this.jogador.getReceitaCarregada().getIngredientes());
                     //Easter Egg
                     if(cozinhado.getTipoPrato() == 2){
+                        this.jogador.getSkin().getTexture().dispose(); //Libera a skin anterior
                         this.jogador.setSkin(new Sprite(new Texture("Demonio.png")));
                         this.restaurante.setINTERVALO_GERACAO(3f);
                     }
@@ -439,7 +443,7 @@ public class Cozinha {
                 }
                 else{
                     this.jogador.descartaCarregado();
-                    this.jogador.setIngredienteCarregado(new Ingrediente("Cinzas", false, 0, new Texture("Cinzas.png")));
+                    this.jogador.setIngredienteCarregado(new Ingrediente("Cinzas", false, 0, this.cinzas));
                 }
             }
         }
@@ -455,6 +459,10 @@ public class Cozinha {
         this.prato.dispose();
         this.lixeira.dispose();
         this.fogao.dispose();
+        this.cinzas.dispose();
+        this.font.dispose();
+        this.jogador.getSkin().getTexture().dispose();
+        this.todasReceitas.dispose();
         this.audioJogo.dispose();
         this.restaurante.dispose();
         for (Ingrediente value : caixas) {

@@ -12,6 +12,7 @@ public class TodasReceitas {
     private boolean mostrarReceitas = false;
     private final SpriteBatch batch = new SpriteBatch();
     private final Texture listaReceitas = new Texture("Receitas.png");
+    private final BitmapFont font = new BitmapFont(); //Criada uma vez so: criar uma fonte a cada quadro vazava memoria
     public static ArrayList<Receita> receitas = new ArrayList<>(); //Todas as receitas, usadas para comparacao
     private final int TEXTO_X = INF_Diner.TELA_X/4 + 50;
     private final int TEXTO_Y = 1000;
@@ -24,6 +25,8 @@ public class TodasReceitas {
     TodasReceitas(){
         //Uma copia de cada receita tirando a mistura e a gororoba
         TodasReceitas.receitas = new ArrayList<>();
+        this.font.getData().setScale(2);
+        this.batch.getProjectionMatrix().setToOrtho2D(0, 0, INF_Diner.TELA_X, INF_Diner.TELA_Y); //Escala para qualquer janela ou monitor
         for(int x = 2; x < TOTAL_RECEITAS; x++){
             TodasReceitas.receitas.add(new Receita(x));
         }
@@ -70,8 +73,6 @@ public class TodasReceitas {
     public void desenhaReceitas(){
         int x = 0;
         this.batch.begin();
-        BitmapFont font = new BitmapFont();
-        font.getData().setScale(2);
         this.batch.draw(listaReceitas, INF_Diner.TELA_X/4f, 0); //Desenha o fundo
         font.draw(this.batch, "Todos os ingredientes devem ser colocados em ordem", TEXTO_X, TITULO_Y);
         for(Receita receita : TodasReceitas.receitas){
@@ -118,5 +119,15 @@ public class TodasReceitas {
             }
         }
         return new Receita(1); //Retorna gororoba
+    }
+
+    //Rotina de encerramento
+    public void dispose(){
+        this.batch.dispose();
+        this.listaReceitas.dispose();
+        this.font.dispose();
+        for(Receita receita : TodasReceitas.receitas){
+            receita.dispose();
+        }
     }
 }

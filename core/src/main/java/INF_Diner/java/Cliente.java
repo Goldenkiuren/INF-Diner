@@ -173,5 +173,6 @@ public abstract class Cliente {
     public void dispose() {
         this.pedido.dispose();
         this.skin.dispose();
+        this.balaoDeFala.dispose();
     }
 }

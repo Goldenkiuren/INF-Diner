@@ -67,6 +67,7 @@ public class Diretor extends Cliente{
     public void atualizaPedido(){
         this.banquete--;
         this.pagamento += this.getPedido().ingredientes.size() * 2;
+        this.getPedido().dispose(); //Libera o pedido anterior
         this.setPedido(randomizaPedido());
     }
 

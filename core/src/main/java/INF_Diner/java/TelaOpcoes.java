@@ -15,6 +15,12 @@ public abstract class TelaOpcoes {
     protected AudioTelas audioTelas; //Responsavel por toda parte sonora das telas
     protected int opcao = 0; //Opcao inicial da tela, por padrao 0 e a primeira
 
+    //Construtor
+    //Fixa a area de desenho em 1920x1080: em qualquer janela ou monitor a imagem e escalada para caber
+    TelaOpcoes(){
+        this.batch.getProjectionMatrix().setToOrtho2D(0, 0, INF_Diner.TELA_X, INF_Diner.TELA_Y);
+    }
+
     //Getters e Setters
     public Texture getFundoTela() {
         return fundoTela;

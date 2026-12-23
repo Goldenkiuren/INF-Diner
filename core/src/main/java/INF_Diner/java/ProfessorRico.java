@@ -66,6 +66,7 @@ public class ProfessorRico extends Cliente{
     public void atualizaPedido(){
         this.deveRepetir = false;
         this.pagamento += this.getPedido().ingredientes.size() * 2;
+        this.getPedido().dispose(); //Libera o pedido anterior
         this.setPedido(randomizaPedido());
     }
 

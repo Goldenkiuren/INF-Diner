@@ -161,5 +161,8 @@ public class Receita {
     //Rotina de encerramento
     public void dispose() {
         this.textura.dispose();
+        for(Ingrediente ingrediente : this.ingredientes){ //Os ingredientes tambem tem texturas proprias
+            ingrediente.dispose();
+        }
     }
 }

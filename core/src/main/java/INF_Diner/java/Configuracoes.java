@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class Configuracoes extends TelaOpcoes {
     //Atributos
     private boolean mostrarConfiguracoes; //Inicia exibicao desta tela
-    private final AudioJogo audioJogo;
+    private AudioJogo audioJogo;
     public static int dificuldadeAtual = 2; //Configuracao de dificuldade do jogo 0 facil 1 medio 2 brutal
     private final Texture[] dificuldades = new Texture[3];
     private final Texture aumentarVolume = new Texture("AumentarVolume.png");
@@ -77,6 +77,9 @@ public class Configuracoes extends TelaOpcoes {
     public AudioJogo getAudioJogo() {
         return audioJogo;
     }
+    public void setAudioJogo(AudioJogo audioJogo) {
+        this.audioJogo = audioJogo;
+    }
     //Constante representando o numero de opcoes de botoes do menu
     @Override
     protected int getN_OPCOES(){
@@ -128,21 +131,20 @@ public class Configuracoes extends TelaOpcoes {
                 break;
             case 1: //Aumentar volume
                 if(audioTelas.getVolume() < 1.0f){
-                    audioTelas.setVolume(0.1f + audioTelas.getVolume());
-                    audioJogo.setVolume(0.1f + audioTelas.getVolume());
+                    audioTelas.setVolume(Math.min(1.0f, Math.round((audioTelas.getVolume() + 0.1f) * 10) / 10f)); //Arredonda para passos de 0.1
+                    audioJogo.setVolume(audioTelas.getVolume());
                 }
                 else{
                     audioTelas.efeitoErro();
                 }
                 break;
             case 2: //Diminuir volume
-                if(audioTelas.getVolume() > 0.2f){
-                    audioTelas.setVolume(audioTelas.getVolume() - 0.1f);
-                    audioJogo.setVolume(audioTelas.getVolume() - 0.1f);
+                if(audioTelas.getVolume() > 0f){
+                    audioTelas.setVolume(Math.max(0f, Math.round((audioTelas.getVolume() - 0.1f) * 10) / 10f)); //Arredonda para passos de 0.1
+                    audioJogo.setVolume(audioTelas.getVolume());
                 }
-                else if(audioTelas.getVolume() < 0.2f){
-                    audioTelas.setVolume(0f);
-                    audioJogo.setVolume(0f);
+                else{
+                    audioTelas.efeitoErro();
                 }
                 break;
             case 3: //Alterar modo tela

@@ -118,5 +118,9 @@ public class AudioJogo {
         descartar.dispose();
         interagirIngredientes.dispose();
         cozinhar.dispose();
+        nao.dispose();
+        oi.dispose();
+        tchau.dispose();
+        valeu.dispose();
     }
 }

@@ -17,6 +17,7 @@ public class MenuPrincipal extends TelaOpcoes {
     private Cozinha cozinha;
     private boolean mostrarControles;
     private final Texture controles = new Texture("Controles.png");
+    private final BitmapFont font = new BitmapFont(); //Criada uma vez so: criar uma fonte a cada quadro vazava memoria
     private int pontuacaoMaxima;
     private final int ALTURA_SETA = 300;
     private final int X_BOTOES = 1000; //X referente a posicao do mais a esquerda dos botoes
@@ -37,6 +38,7 @@ public class MenuPrincipal extends TelaOpcoes {
         this.config = new Configuracoes(audioTelas, this.cozinha.getAudioJogo());
         this.mostrarControles = true;
         this.pontuacaoMaxima = 0;
+        this.font.getData().setScale(5);
     }
 
     //Getters e Setters
@@ -133,8 +135,7 @@ public class MenuPrincipal extends TelaOpcoes {
     //Loop de exibicao/operacional do menu principal
     @Override
     public void render()
-    {   BitmapFont font = new BitmapFont();
-        font.getData().setScale(5);
+    {
         this.audioTelas.tocarMusica();
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         this.batch.begin();
@@ -182,7 +183,10 @@ public class MenuPrincipal extends TelaOpcoes {
 
     //Prepara o gameplay
     public void iniciaJogo(){
+        this.cozinha.dispose(); //Libera a partida anterior antes de criar a nova
         this.cozinha = new Cozinha();
+        this.cozinha.getAudioJogo().setVolume(this.audioTelas.getVolume()); //A partida nova usa o volume escolhido nas configuracoes
+        this.config.setAudioJogo(this.cozinha.getAudioJogo());
         this.cozinha.setMostrarCozinha(true);
         this.audioTelas.pararMusica();
     }
@@ -207,5 +211,6 @@ public class MenuPrincipal extends TelaOpcoes {
         this.config.dispose();
         this.audioTelas.dispose();
         this.cozinha.dispose();
+        this.font.dispose();
     }
 }
