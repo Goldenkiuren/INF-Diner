@@ -12,7 +12,7 @@ five minutes to earn as much as you can. The game is in Portuguese.
 
 A team project for the Java programming course at UFRGS, written with
 [libGDX](https://libgdx.com/) in 2024 by Augusto Mattei Grohmann,
-[Miguel Dutra](https://github.com/minguell) and [Angel](https://github.com/Angelsolist).
+[Miguel Dutra](https://github.com/minguell) and [Angelo](https://github.com/Angelsolist).
 
 ![The kitchen, with a pizza ready to serve](docs/screenshot.png)
 
@@ -188,3 +188,8 @@ docs/                 the screenshot above
 - **The screen is 16:9.** On monitors of another shape the picture is stretched to fit.
 - **It has not been tried on macOS.** The launcher includes libGDX's standard macOS startup
   code, so it should work there.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Most of the art, music and sound effects
+are not ours: they come from other authors and are not covered by it.
