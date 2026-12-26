@@ -1,5 +1,7 @@
 # INF Diner
 
+*[Leia em português](README.pt-BR.md)*
+
 [![Java](https://img.shields.io/badge/language-Java-ED8B00?logo=openjdk&logoColor=white)](core/src/main/java/INF_Diner/java)
 [![libGDX](https://img.shields.io/badge/engine-libGDX-E74A45)](https://libgdx.com/)
 [![Windows | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0078D6)](#getting-started)
